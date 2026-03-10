@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <title>Generador de memes</title>
+</head>
+<body>
+  <header class="header">
+    <img src="../static/img/logo.svg" alt="logo" width="50" height="50">
+    <ul class="main-list">
+        <li class="list__item"><a href="">Página principal</a></li>
+        <li class="list__item"><a href="">Colección</a></li>
+        <li class="list__item"><a href="">Comentarios</a></li>
+    </ul>
+  </header>
+  <main>
+    <div class="form-block">
+      <h1>¡Genera tu meme!</h1>
+      <form method="POST" action="{{ url_for('index') }}">
+        <ul class="form-list">
+          <li class="form-list_item">
+            <label for="image-selector">Selecciona un meme</label>
+            <select name="image-selector" id="image-selector">
+              <option value="logo.svg" {% if selected_image == 'logo.svg' %}selected{% endif %}>Selecciona un meme</option>
+              <option value="meme_1.jpg" {% if selected_image == 'meme_1.jpg' %}selected{% endif %}>Chica desastre</option>
+              <option value="meme_2.jpg" {% if selected_image == 'meme_2.jpg' %}selected{% endif %}>Dos botones</option>
+              <!--Asignación #1. Añade nuevos memes aquí -->
+              <option value="haker.png" {% if selected_image == 'haker.png' %}selected{% endif %}>haker</option>
+              <option value="increible.png" {% if selected_image == 'increible.png' %}selected{% endif %}>Mr increible</option>
+              <option value="no?.png" {% if selected_image == 'no?.png' %}selected{% endif %}>No?</option>
+              <option value="pensamiento.png" {% if selected_image == 'pensamiento.png' %}selected{% endif %}>pensamiento</option>
+              <option value="perro.png" {% if selected_image == 'perro.png' %}selected{% endif %}>perro</option>
+            </select>
+          </li>
+          <li class="form-list_item">
+            <label for="textTop">Texto principal</label>
+            <input class="input_text" type="text" name="textTop" placeholder="Top text">
+          </li>
+          <li class="form-list_item">
+            <label for="textBottom">Texto inferior</label>
+            <input class="input_text" type="text" name="textBottom" placeholder="Bottom text">
+          </li>
+          <li class="form-list_item">
+            <label for="color-selector">Color del texto</label>
+            <select name="color-selector" id="color-selector">
+              <option value="white" {% if selected_color == 'white' %}selected{% endif %}>Blanco</option>
+              <option value="black" {% if selected_color == 'black' %}selected{% endif %}>Negro</option>
+              <!--Asignación adicional #1. Añada aquí nuevos colores -->
+              <option value="red" {% if selected_color == 'red' %}selected{% endif %}>Rojo</option>
+              <option value="yellow" {% if selected_color == 'yellow' %}selected{% endif %}>Amarillo</option>
+              <option value="blue" {% if selected_color == 'blue' %}selected{% endif %}>Azul</option>
+              <option value="green" {% if selected_color == 'green' %}selected{% endif %}>Verde</option>
+              <option value="orange" {% if selected_color == 'orange' %}selected{% endif %}>Naranja</option>
+
+
+            </select>
+          </li>
+          <li class="form-list_item">
+            <label for="textTop_y">Posición Y Superior</label>
+            <input class="input_text" type="text" name="textTop_y" placeholder="Ej: 20">
+          </li>
+          <li class="form-list_item">
+            <label for="textBottom_y">Posición Y Inferior</label>
+            <input class="input_text" type="text" name="textBottom_y" placeholder="Ej: 20">
+          </li>
+          <button type="submit">Genera tu meme</button>
+        </ul>
+      </form>
+    </div>
+
+    <div class="meme-block" id="memeBlock">
+      <p class="text_top" style="color: {{selected_color}}; top: {{text_top_y}}px">
+        <!-- Asignación #2. Colocación de la variable con el texto -->
+        {{text_top}}
+      </p>
+
+      <img class="meme" src="{{ url_for('serve_images', path=selected_image) }}" alt="{{ selected_image }}">
+
+      <p class="text_bottom" style="color: {{selected_color}}; bottom: {{text_bottom_y}}px">
+        {{text_bottom}}
+      </p>
+    </div>
+  </main>
+</body>
+</html>
